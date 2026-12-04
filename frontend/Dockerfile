@@ -2,7 +2,7 @@
 # Static SPA build served by unprivileged nginx. Production hosting is Vercel; this image is for
 # local Docker Compose and for anyone self-hosting the whole stack.
 
-FROM node:24-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
