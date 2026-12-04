@@ -1,0 +1,22 @@
+{
+  "name": "rii-api-router",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker that routes /api/* to the AWS or free backend based on AWS health. Never controls EC2.",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.1",
+    "prettier": "^3.9.9",
+    "typescript": "~6.0.2",
+    "vitest": "^5.0.3"
+  }
+}

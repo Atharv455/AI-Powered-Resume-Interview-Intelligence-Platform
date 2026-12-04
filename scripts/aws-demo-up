@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# aws-demo-up — PLACEHOLDER (implemented in Phase 17; see docs/COST_AND_DEPLOYMENT.md §3)
+#
+# Purpose: MANUALLY switch on AWS demo mode for an interview or demo.
+# It is the ONLY way EC2 is ever started. It runs on the developer's laptop with the developer's own
+# AWS credentials. Nothing else in this system (router, backend, CI, schedules, Lambda, EventBridge)
+# has permission to start EC2, and nothing ever will.
+#
+# Planned steps:
+#   1. aws ec2 start-instances --instance-ids "$RII_EC2_INSTANCE_ID"
+#   2. aws ec2 wait instance-status-ok --instance-ids "$RII_EC2_INSTANCE_ID"
+#   3. Read the new public IP and update the Cloudflare DNS record for the AWS origin
+#      (no Elastic IP: it would bill while the instance is stopped).
+#   4. Poll https://<aws-origin>/api/v1/health/ready until it returns 200.
+#   5. Print: "AWS is healthy — the router will send traffic to AWS within ~30 s.
+#              Remember to run scripts/aws-demo-down when you are finished."
+#
+# This placeholder performs no AWS calls and changes nothing.
+set -euo pipefail
+
+echo "aws-demo-up is not implemented yet (planned for Phase 17)."
+echo "No AWS command was executed. No resources were started."
+exit 1

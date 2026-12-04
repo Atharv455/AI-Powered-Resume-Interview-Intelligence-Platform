@@ -1,0 +1,49 @@
+# ---- Secrets: never commit ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+secrets/
+.aws/
+.dev.vars
+
+# ---- OS / editors ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml
+*.swp
+
+# ---- Node (frontend, router) ----
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+.wrangler/
+npm-debug.log*
+
+# ---- Java (backend) ----
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.log
+hs_err_pid*
+
+# ---- Python (ai-service) ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ---- Local runtime data ----
+data/

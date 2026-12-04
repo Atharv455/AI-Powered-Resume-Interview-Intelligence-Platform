@@ -1,0 +1,12 @@
+# Development overrides. Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+# Publishes Postgres and the AI service on 127.0.0.1 only (never on all interfaces) so you can use an IDE,
+# psql, or the FastAPI /docs page while developing. Never use this file on EC2 or a free host.
+services:
+  postgres:
+    ports:
+      - '127.0.0.1:5432:5432'
+
+  ai-service:
+    ports:
+      - '127.0.0.1:8000:8000'

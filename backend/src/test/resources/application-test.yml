@@ -1,0 +1,7 @@
+app:
+  env: test
+  cors:
+    allowed-origins: https://app.example.test
+  ai-service:
+    url: http://ai-service.test:8000
+    token: test-internal-token

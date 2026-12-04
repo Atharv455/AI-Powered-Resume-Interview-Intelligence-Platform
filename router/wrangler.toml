@@ -1,0 +1,15 @@
+# Cloudflare Worker configuration TEMPLATE — not deployed in Phase 1.
+# Deployment (and the wrangler CLI) is added in Phase 18. No account IDs or secrets belong in this file.
+name = "rii-api-router"
+main = "src/index.ts"
+compatibility_date = "2026-10-01"
+
+[vars]
+# Fill in at deploy time. Both must be the public HTTPS origins of the backends.
+AWS_BACKEND_URL = ""
+FREE_BACKEND_URL = ""
+HEALTH_TTL_SECONDS = "30"
+HEALTH_TIMEOUT_MS = "1500"
+
+# Secrets are set with `wrangler secret put ORIGIN_SHARED_SECRET`, never written here.
+# This Worker intentionally has NO cloud-provider credentials: it can observe AWS health but never control EC2.

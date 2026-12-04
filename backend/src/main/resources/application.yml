@@ -1,0 +1,52 @@
+# All environment-specific values come from environment variables (see /.env.example).
+# The same image runs locally, on the free host and on EC2; only these variables differ.
+spring:
+  application:
+    name: rii-backend
+  threads:
+    virtual:
+      enabled: true
+  mvc:
+    problemdetails:
+      enabled: true
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:resume_intelligence}
+    username: ${POSTGRES_USER:app}
+    password: ${POSTGRES_PASSWORD:}
+    hikari:
+      maximum-pool-size: 5
+      connection-timeout: 3000
+      # Start even if the DB is not reachable yet (liveness stays UP, readiness reports DOWN).
+      initialization-fail-timeout: -1
+
+server:
+  # Free container hosts commonly inject PORT.
+  port: ${PORT:8080}
+  shutdown: graceful
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+
+app:
+  env: ${APP_ENV:local}
+  version: '@project.version@'
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  ai-service:
+    # No default on purpose: the backend must be told where the internal AI service lives.
+    url: ${AI_SERVICE_URL}
+    token: ${AI_SERVICE_TOKEN}
+    connect-timeout: 3s
+    read-timeout: 5s

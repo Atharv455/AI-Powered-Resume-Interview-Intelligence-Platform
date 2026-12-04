@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# aws-demo-down — PLACEHOLDER (implemented in Phase 17; see docs/COST_AND_DEPLOYMENT.md §3)
+#
+# Purpose: MANUALLY switch off AWS demo mode so no further EC2 hours are billed.
+# Run by the developer with their own AWS credentials.
+#
+# Planned steps:
+#   1. Call the origin's drain endpoint (readiness → 503) so the router moves traffic to the free backend.
+#   2. Wait ~45 s for in-flight requests to finish.
+#   3. aws ec2 stop-instances --instance-ids "$RII_EC2_INSTANCE_ID"
+#   4. aws ec2 wait instance-stopped --instance-ids "$RII_EC2_INSTANCE_ID"
+#   5. Print what is still billed while stopped (EBS volume, S3 objects).
+#
+# This placeholder performs no AWS calls and changes nothing.
+set -euo pipefail
+
+echo "aws-demo-down is not implemented yet (planned for Phase 17)."
+echo "No AWS command was executed."
+exit 1

@@ -1,0 +1,60 @@
+package com.rii.backend.config;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import com.rii.backend.aiclient.AiServiceClient;
+import com.rii.backend.health.DatabaseProbe;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MockMvc;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+@ActiveProfiles("test")
+class SecurityConfigTest {
+
+    @Autowired
+    MockMvc mvc;
+
+    @MockitoBean
+    DatabaseProbe database;
+
+    @MockitoBean
+    AiServiceClient aiService;
+
+    @Test
+    void everythingExceptHealthIsDeniedByDefault() throws Exception {
+        mvc.perform(get("/api/v1/resumes")).andExpect(status().isForbidden());
+        mvc.perform(post("/api/v1/health")).andExpect(status().isForbidden());
+        mvc.perform(get("/actuator/env")).andExpect(status().isForbidden());
+    }
+
+    @Test
+    void corsAllowsConfiguredOriginOnly() throws Exception {
+        mvc.perform(options("/api/v1/health")
+                        .header("Origin", "https://app.example.test")
+                        .header("Access-Control-Request-Method", "GET"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", "https://app.example.test"));
+
+        mvc.perform(options("/api/v1/health")
+                        .header("Origin", "https://evil.example.com")
+                        .header("Access-Control-Request-Method", "GET"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void securityHeadersArePresent() throws Exception {
+        mvc.perform(get("/api/v1/health"))
+                .andExpect(header().string("X-Content-Type-Options", "nosniff"))
+                .andExpect(header().string("Referrer-Policy", "no-referrer"));
+    }
+}

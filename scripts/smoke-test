@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Verifies a running stack (default: local Docker Compose) through its public endpoints.
+# Usage: scripts/smoke-test [backend-base-url] [frontend-base-url]
+set -euo pipefail
+
+BACKEND="${1:-http://localhost:8080}"
+FRONTEND="${2:-http://localhost:3000}"
+failures=0
+
+check() {
+  local name="$1" url="$2" expected="$3"
+  local body
+  if body="$(curl -fsS --max-time 10 "$url")" && grep -q "$expected" <<<"$body"; then
+    echo "PASS  $name"
+  else
+    echo "FAIL  $name  ($url)"
+    failures=$((failures + 1))
+  fi
+}
+
+check "backend liveness"                     "$BACKEND/api/v1/health"       '"status":"UP"'
+check "backend readiness (DB + AI service)"  "$BACKEND/api/v1/health/ready" '"database":"UP","aiService":"UP"'
+check "frontend serves the SPA"              "$FRONTEND/"                   '<div id="root">'
+check "frontend container health"            "$FRONTEND/healthz"            'ok'
+
+if curl -fsS --max-time 3 "http://localhost:8000/internal/health" >/dev/null 2>&1; then
+  echo "NOTE  ai-service is reachable on localhost:8000 (expected only with docker-compose.dev.yml)"
+fi
+
+exit "$failures"
