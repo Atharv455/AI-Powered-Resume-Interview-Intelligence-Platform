@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Multi-stage build: JDK + Maven to build, JRE-only to run. Same image for local, free host and EC2.
 
-FROM eclipse-temurin:21-jdk AS build
+FROM eclipse-temurin:24-jdk AS build
 WORKDIR /workspace
 COPY .mvn/ .mvn/
 COPY mvnw pom.xml ./
@@ -10,7 +10,7 @@ COPY src/ src/
 # Tests and format checks run in CI; the image build only packages.
 RUN ./mvnw -B -q package -DskipTests -Dspotless.check.skip=true
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:24-jre
 # curl is used only by the container health check.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends curl \
